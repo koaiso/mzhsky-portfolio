@@ -1,35 +1,207 @@
-const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
-window.addEventListener('load',()=>setTimeout(()=>$('#preloader')?.classList.add('done'),450));
-$('#year').textContent=new Date().getFullYear();
+const $ = (selector, context = document) => context.querySelector(selector);
+const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
 
-const menuBtn=$('#menuBtn'), mobileMenu=$('#mobileMenu');
-menuBtn?.addEventListener('click',()=>{const o=mobileMenu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
-$$('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
+window.addEventListener('load', () => {
+  setTimeout(() => $('#preloader')?.classList.add('done'), 450);
+});
 
-let lastY=0;const nav=$('.nav-wrap');
-addEventListener('scroll',()=>{const y=scrollY;nav?.classList.toggle('hidden',y>lastY&&y>140);lastY=y},{passive:true});
+$('#year').textContent = new Date().getFullYear();
 
-const io=new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('[data-reveal]').forEach(el=>io.observe(el));
+const menuButton = $('#menuBtn');
+const mobileMenu = $('#mobileMenu');
 
-const countObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=+el.dataset.count;let start=0;const dur=900,t0=performance.now();const tick=now=>{const p=Math.min(1,(now-t0)/dur);el.textContent=Math.floor(target*(1-Math.pow(1-p,3)))+'+';if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);countObserver.unobserve(el)}),{threshold:.6});
-$$('[data-count]').forEach(el=>countObserver.observe(el));
+menuButton?.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', isOpen);
+});
 
-const fine=matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(fine){
-  const dot=$('.cursor-dot'),ring=$('.cursor-ring');let mx=0,my=0,rx=0,ry=0;
-  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`});
-  (function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
-  $$('a,button,.tilt').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('active'));el.addEventListener('mouseleave',()=>ring.classList.remove('active'))});
-  $$('.magnetic').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;el.style.transform=`translate(${x*.14}px,${y*.14}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
-  $$('.tilt').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateX(${-y*4}deg) rotateY(${x*5}deg) translateY(-2px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
-  const conan=$('#conanWrap');$('.hero-visual')?.addEventListener('mousemove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;conan.style.transform=`rotateY(${x*8}deg) rotateX(${-y*5}deg) translate3d(${x*8}px,${y*8}px,0)`});$('.hero-visual')?.addEventListener('mouseleave',()=>conan.style.transform='');
+$$('#mobileMenu a').forEach((link) => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  });
+});
+
+let lastScrollY = 0;
+const navigation = $('.nav-wrap');
+
+addEventListener(
+  'scroll',
+  () => {
+    const currentScrollY = scrollY;
+    navigation?.classList.toggle(
+      'hidden',
+      currentScrollY > lastScrollY && currentScrollY > 140
+    );
+    lastScrollY = currentScrollY;
+  },
+  { passive: true }
+);
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    });
+  },
+  { threshold: 0.12 }
+);
+
+$$('[data-reveal]').forEach((element) => revealObserver.observe(element));
+
+const countObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      const element = entry.target;
+      const target = Number(element.dataset.count);
+      const duration = 900;
+      const startTime = performance.now();
+
+      const updateCount = (currentTime) => {
+        const progress = Math.min(1, (currentTime - startTime) / duration);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+        element.textContent = `${Math.floor(target * easedProgress)}+`;
+
+        if (progress < 1) requestAnimationFrame(updateCount);
+      };
+
+      requestAnimationFrame(updateCount);
+      countObserver.unobserve(element);
+    });
+  },
+  { threshold: 0.6 }
+);
+
+$$('[data-count]').forEach((element) => countObserver.observe(element));
+
+const supportsFinePointer =
+  matchMedia('(pointer:fine)').matches &&
+  !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (supportsFinePointer) {
+  const cursorDot = $('.cursor-dot');
+  const cursorRing = $('.cursor-ring');
+  let mouseX = 0;
+  let mouseY = 0;
+  let ringX = 0;
+  let ringY = 0;
+
+  addEventListener('mousemove', (event) => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+    cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+  });
+
+  (function animateCursorRing() {
+    ringX += (mouseX - ringX) * 0.14;
+    ringY += (mouseY - ringY) * 0.14;
+    cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animateCursorRing);
+  })();
+
+  $$('a, button, .tilt').forEach((element) => {
+    element.addEventListener('mouseenter', () => cursorRing.classList.add('active'));
+    element.addEventListener('mouseleave', () => cursorRing.classList.remove('active'));
+  });
+
+  $$('.magnetic').forEach((element) => {
+    element.addEventListener('mousemove', (event) => {
+      const bounds = element.getBoundingClientRect();
+      const offsetX = event.clientX - bounds.left - bounds.width / 2;
+      const offsetY = event.clientY - bounds.top - bounds.height / 2;
+
+      element.style.transform = `translate(${offsetX * 0.14}px, ${offsetY * 0.14}px)`;
+    });
+
+    element.addEventListener('mouseleave', () => {
+      element.style.transform = '';
+    });
+  });
+
+  $$('.tilt').forEach((element) => {
+    element.addEventListener('mousemove', (event) => {
+      const bounds = element.getBoundingClientRect();
+      const offsetX = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const offsetY = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+      element.style.transform = `perspective(900px) rotateX(${-offsetY * 4}deg) rotateY(${offsetX * 5}deg) translateY(-2px)`;
+    });
+
+    element.addEventListener('mouseleave', () => {
+      element.style.transform = '';
+    });
+  });
+
+  const conan = $('#conanWrap');
+  const heroVisual = $('.hero-visual');
+
+  heroVisual?.addEventListener('mousemove', (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const offsetX = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const offsetY = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+    conan.style.transform = `rotateY(${offsetX * 8}deg) rotateX(${-offsetY * 5}deg) translate3d(${offsetX * 8}px, ${offsetY * 8}px, 0)`;
+  });
+
+  heroVisual?.addEventListener('mouseleave', () => {
+    conan.style.transform = '';
+  });
 }
 
-const cards=$$('.cert-card'),dialog=$('#lightbox'),lbImg=$('#lightboxImage'),lbTitle=$('#lightboxTitle'),lbMeta=$('#lightboxMeta'),lbCount=$('#lightboxCount');let certIndex=0;
-function showCert(i){certIndex=(i+cards.length)%cards.length;const c=cards[certIndex];lbImg.src=c.dataset.image;lbImg.alt=c.dataset.title;lbTitle.textContent=c.dataset.title;lbMeta.textContent=c.dataset.meta;lbCount.textContent=`${certIndex+1} / ${cards.length}`}
-cards.forEach((c,i)=>c.addEventListener('click',()=>{showCert(i);dialog.showModal();document.body.style.overflow='hidden'}));
-function closeLB(){dialog.close();document.body.style.overflow=''}
-$('.lightbox-close')?.addEventListener('click',closeLB);$('.lightbox-nav.prev')?.addEventListener('click',()=>showCert(certIndex-1));$('.lightbox-nav.next')?.addEventListener('click',()=>showCert(certIndex+1));
-dialog?.addEventListener('click',e=>{if(e.target===dialog)closeLB()});
-addEventListener('keydown',e=>{if(!dialog?.open)return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')showCert(certIndex-1);if(e.key==='ArrowRight')showCert(certIndex+1)});
+const certificateCards = $$('.cert-card');
+const lightbox = $('#lightbox');
+const lightboxImage = $('#lightboxImage');
+const lightboxTitle = $('#lightboxTitle');
+const lightboxMeta = $('#lightboxMeta');
+const lightboxCount = $('#lightboxCount');
+let certificateIndex = 0;
+
+function showCertificate(index) {
+  certificateIndex = (index + certificateCards.length) % certificateCards.length;
+  const card = certificateCards[certificateIndex];
+
+  lightboxImage.src = card.dataset.image;
+  lightboxImage.alt = card.dataset.title;
+  lightboxTitle.textContent = card.dataset.title;
+  lightboxMeta.textContent = card.dataset.meta;
+  lightboxCount.textContent = `${certificateIndex + 1} / ${certificateCards.length}`;
+}
+
+certificateCards.forEach((card, index) => {
+  card.addEventListener('click', () => {
+    showCertificate(index);
+    lightbox.showModal();
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeLightbox() {
+  lightbox.close();
+  document.body.style.overflow = '';
+}
+
+$('.lightbox-close')?.addEventListener('click', closeLightbox);
+$('.lightbox-nav.prev')?.addEventListener('click', () => {
+  showCertificate(certificateIndex - 1);
+});
+$('.lightbox-nav.next')?.addEventListener('click', () => {
+  showCertificate(certificateIndex + 1);
+});
+
+lightbox?.addEventListener('click', (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+addEventListener('keydown', (event) => {
+  if (!lightbox?.open) return;
+
+  if (event.key === 'Escape') closeLightbox();
+  if (event.key === 'ArrowLeft') showCertificate(certificateIndex - 1);
+  if (event.key === 'ArrowRight') showCertificate(certificateIndex + 1);
+});
