@@ -25,7 +25,7 @@ My work combines:
 
 ## Selected Web Projects
 
-Some websites I have worked on:
+The portfolio features **14 online web projects**, including:
 
 - [Sinergi Prima](https://sinergi-prima.com/)
 - [Sahabat Parts](https://sahabatparts.co.id/)
@@ -39,11 +39,18 @@ Some websites I have worked on:
 - [Tia Rent Car](https://tiarentcar.com/)
 - [Tiga Sahabat Abadi](https://tigasahabatabadi.com/)
 - [Anak Emas](https://anakemas.id/)
-- [Barajaya](https://barajaya.co.id/) 
+- [Barajaya](https://barajaya.co.id/)
+- [Ruang Dzikir](https://ruangdzikir.com/)
 
 ---
 
 ## Personal Projects
+
+### Ruang Dzikir
+
+An Islamic single-page web app featuring Al-Qur’an, daily dhikr, a tasbih counter, Asmaul Husna, prayer recitations, a Qibla compass, hijaiyah learning, and a mosque finder.
+
+🌐 [ruangdzikir.com](https://ruangdzikir.com/)
 
 ### Katalog UMKM
 
@@ -68,7 +75,7 @@ I have also handled digital content and social media for several organizations a
 
 ## Security Research
 
-I actively perform responsible security research and responsible disclosure.
+I actively perform responsible security research and responsible disclosure. The portfolio gallery contains **16 documented recognitions**.
 
 Several organizations and government institutions have provided certificates or letters of appreciation for vulnerabilities that were responsibly reported, including:
 
@@ -85,7 +92,15 @@ Several organizations and government institutions have provided certificates or 
 - Diskominfo Kabupaten Sukoharjo
 - Philipps-Universität Marburg
 - Business Innovation Center
+- Al Azhar Rawamangun
 - and others
+
+### Latest Certificates
+
+| Organization | Date | Certificate |
+| --- | --- | --- |
+| Diskominfo Jawa Barat | 20 October 2026 | [View certificate](assets/certificates/diskominfo-jabar-okt-2026.png) |
+| Al Azhar Rawamangun | 15 October 2026 | [View certificate](assets/certificates/al-azhar-rawamangun-okt-2026.png) |
 
 Security research shown in this portfolio is presented for **responsible disclosure and professional documentation purposes**.
 
@@ -124,3 +139,4 @@ GitHub
 Cloudflare
    ↓
 mzhsky.com
+```
