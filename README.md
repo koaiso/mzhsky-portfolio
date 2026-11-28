@@ -25,7 +25,7 @@ My work combines:
 
 ## Selected Web Projects
 
-The portfolio features **14 online web projects**, including:
+The portfolio features **15 online web projects**, including:
 
 - [Sinergi Prima](https://sinergi-prima.com/)
 - [Sahabat Parts](https://sahabatparts.co.id/)
@@ -41,6 +41,7 @@ The portfolio features **14 online web projects**, including:
 - [Anak Emas](https://anakemas.id/)
 - [Barajaya](https://barajaya.co.id/)
 - [Ruang Dzikir](https://ruangdzikir.com/)
+- [Bais Taka](https://baistaka.com/) — Car and excavator rental in Balikpapan, with a fleet catalog and WhatsApp booking.
 
 ---
 
