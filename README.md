@@ -76,7 +76,7 @@ I have also handled digital content and social media for several organizations a
 
 ## Security Research
 
-I actively perform responsible security research and responsible disclosure. The portfolio gallery contains **16 documented recognitions**.
+I actively perform responsible security research and responsible disclosure. The portfolio gallery contains **17 documented recognitions**.
 
 Several organizations and government institutions have provided certificates or letters of appreciation for vulnerabilities that were responsibly reported, including:
 
@@ -94,6 +94,7 @@ Several organizations and government institutions have provided certificates or 
 - Philipps-Universität Marburg
 - Business Innovation Center
 - Al Azhar Rawamangun
+- [Passion Japan Indonesia](assets/certificates/passion-japan-indonesia-feb-2026.webp) (9 February 2026)
 - and others
 
 ### Latest Certificates
