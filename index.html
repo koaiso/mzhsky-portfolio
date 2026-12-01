@@ -13,7 +13,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mzhsky.com/" />
     <link rel="icon" type="image/png" href="assets/profile-conan.png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261202-proyek" />
   </head>
   <body>
     <div class="preloader" id="preloader" aria-hidden="true">
@@ -43,7 +43,7 @@
         <nav class="nav-links" aria-label="Navigasi utama">
           <a href="#about">Tentang</a>
           <a href="#work">Karya</a>
-          <a href="#builds">Builds</a>
+          <a href="#builds">Proyek Pribadi</a>
           <a href="#social">Social</a>
           <a href="#recognition">Apresiasi</a>
         </nav>
@@ -58,7 +58,7 @@
       <div class="mobile-menu" id="mobileMenu">
         <a href="#about">Tentang</a>
         <a href="#work">Karya</a>
-        <a href="#builds">Builds</a>
+        <a href="#builds">Proyek Pribadi</a>
         <a href="#social">Social</a>
         <a href="#recognition">Apresiasi</a>
         <a href="#contact">Kontak</a>
@@ -87,8 +87,8 @@
           </div>
           <div class="hero-stats">
             <div>
-              <strong data-count="15">0</strong>
-              <span>Website online</span>
+              <strong data-count="14">0</strong>
+              <span>Website klien</span>
             </div>
             <div>
               <strong data-count="17">0</strong>
@@ -100,7 +100,7 @@
             </div>
             <div>
               <strong data-count="2">0</strong>
-              <span>Personal builds</span>
+              <span>Proyek pribadi</span>
             </div>
           </div>
         </div>
@@ -179,11 +179,11 @@
 
       <section class="work section-pad" id="work">
         <div class="shell">
-          <div class="section-index" data-reveal>02 / KARYA ONLINE</div>
+          <div class="section-index" data-reveal>02 / PROYEK KLIEN</div>
           <div class="section-head" data-reveal>
-            <h2 class="display">Website yang sudah <em>hidup di internet.</em>
+            <h2 class="display">Website yang saya bangun <em>untuk klien.</em>
             </h2>
-            <p>Lima belas proyek dari berbagai industri. Pilih kartu untuk membuka situs proyek.</p>
+            <p>Empat belas website dari berbagai industri. Pilih kartu untuk membuka situsnya.</p>
           </div>
         </div>
 
@@ -635,42 +635,9 @@
               <p>Spareparts alat berat &amp; IT security</p>
             </div>
           </a>
-          <a class="project-card tilt" data-reveal href="https://ruangdzikir.com/" target="_blank" rel="noopener" style="--p1:#65e58f;--p2:#25a8a1">
-            <div class="project-top">
-              <span>14</span>
-              <em>Islamic Web App</em>
-              <b>LIVE ↗</b>
-            </div>
-            <div class="project-screen green">
-              <div class="fake-bar">
-                <i>
-                </i>
-                <i>
-                </i>
-                <i>
-                </i>
-                <small>ruangdzikir.com</small>
-              </div>
-              <div class="screen-title">RUANG<br>DZIKIR</div>
-              <div class="screen-lines">
-                <i>
-                </i>
-                <i>
-                </i>
-                <i>
-                </i>
-              </div>
-              <div class="leaf">
-              </div>
-            </div>
-            <div class="project-bottom">
-              <h3>Ruang Dzikir</h3>
-              <p>Al-Qur’an, dzikir, tasbih & panduan ibadah</p>
-            </div>
-          </a>
           <a class="project-card tilt" data-reveal href="https://baistaka.com/" target="_blank" rel="noopener" style="--p1:#f6bf63;--p2:#e67e32">
             <div class="project-top">
-              <span>15</span>
+              <span>14</span>
               <em>Rental</em>
               <b>LIVE ↗</b>
             </div>
@@ -704,61 +671,59 @@
             </div>
           </a>
         </div>
+        <div class="shell">
+          <article class="client-automation" data-reveal>
+            <div>
+              <p class="personal-type">Otomasi internal · PT Mitra Kaltim Utama</p>
+              <h3>Register Nomor Surat</h3>
+            </div>
+            <p>Dua portal untuk penomoran surat internal, eksternal, dan penawaran. Dibangun dengan Google Apps Script dan terhubung ke Google Sheets.</p>
+          </article>
+        </div>
       </section>
 
       <section class="builds shell section-pad" id="builds">
-        <div class="section-index" data-reveal>03 / PERSONAL BUILDS</div>
+        <div class="section-index" data-reveal>03 / PROYEK PRIBADI</div>
         <div class="section-head" data-reveal>
-          <h2 class="display">Dari kebutuhan nyata menjadi <em>alat yang dipakai.</em>
-          </h2>
-          <p>Project yang saya bangun untuk menyelesaikan proses kerja secara praktis.</p>
+          <h2 class="display">Dua aplikasi yang saya bangun <em>untuk dipakai sehari-hari.</em></h2>
         </div>
         <div class="build-grid">
-          <article class="build-card tilt" data-reveal>
-            <div class="build-head">
-              <span>01 / MOBILE APP</span>
-              <i>▦</i>
+          <article class="build-card personal-card" data-reveal>
+            <div class="personal-art personal-art--dzikir" aria-hidden="true">
+              <div class="personal-browser">
+                <div class="personal-browser-url">ruangdzikir.com</div>
+                <div class="personal-browser-copy">
+                  <strong>Ruang <em>Dzikir</em></strong>
+                  <span>Al-Qur’an · Dzikir · Tasbih</span>
+                </div>
+              </div>
             </div>
-            <h3>Katalog UMKM</h3>
-            <p>Aplikasi offline untuk membuat katalog produk dan PDF bagi UMKM/reseller. Tanpa login, data lokal, multi-template, QR WhatsApp, backup/restore, dan dark mode.</p>
-            <div class="tech-row">
-              <span>Flutter</span>
-              <span>Offline-first</span>
-              <span>PDF</span>
-              <span>Android</span>
-            </div>
-            <div class="build-visual phone">
-              <div>
-                <span>MZH STUDIO</span>
-                <b>Katalog<br>UMKM</b>
-                <i>
-                </i>
-                <i>
-                </i>
-                <i>
-                </i>
+            <div class="personal-info">
+              <p class="personal-type">Aplikasi web</p>
+              <h3>Ruang Dzikir</h3>
+              <p>Ruang ibadah digital untuk membaca Al-Qur’an, berdzikir, melihat jadwal sholat, dan mencari arah kiblat.</p>
+              <div class="personal-action">
+                <a class="personal-link" href="https://ruangdzikir.com/" target="_blank" rel="noopener">Buka ruangdzikir.com <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
-          <article class="build-card tilt" data-reveal>
-            <div class="build-head">
-              <span>02 / AUTOMATION</span>
-              <i>⌘</i>
-            </div>
-            <h3>Register Nomor Surat</h3>
-            <p>Dua portal Google Apps Script untuk nomor surat Internal/External dan Penawaran/QUOT, terhubung ke Google Sheets dengan PIC dan workflow otomatis.</p>
-            <div class="tech-row">
-              <span>Apps Script</span>
-              <span>Sheets</span>
-              <span>Workflow</span>
-              <span>Automation</span>
-            </div>
-            <div class="build-visual sheet">
-              <div class="sheet-bar">
+          <article class="build-card personal-card" data-reveal>
+            <div class="personal-art personal-art--katalog" aria-hidden="true">
+              <div class="personal-pdf">
+                <span>KATALOG PRODUK</span>
+                <div class="personal-pdf-products"><i></i><i></i><i></i><i></i></div>
               </div>
-              <div class="sheet-grid">
+              <img class="personal-app-icon" src="assets/katalog-umkm-icon.png" width="192" height="192" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="personal-info">
+              <p class="personal-type">Aplikasi Android · MZH Studio</p>
+              <h3>Katalog UMKM</h3>
+              <p>Kelola foto, harga, dan kategori produk, lalu bagikan katalog PDF ke pelanggan. Bisa dipakai offline tanpa login.</p>
+              <div class="personal-action">
+                <a class="personal-play-link" href="https://play.google.com/store/apps/details?id=com.mzhstudio.katalogumkm" target="_blank" rel="noopener">
+                  <img src="assets/google-play-badge-id.png" width="646" height="250" alt="Unduh Katalog UMKM di Google Play" loading="lazy" decoding="async">
+                </a>
               </div>
-              <span>001/MKU/INT/IX/2026</span>
             </div>
           </article>
         </div>

@@ -23,9 +23,9 @@ My work combines:
 
 ---
 
-## Selected Web Projects
+## Client Websites
 
-The portfolio features **15 online web projects**, including:
+The portfolio features **14 client websites**, including:
 
 - [Sinergi Prima](https://sinergi-prima.com/)
 - [Sahabat Parts](https://sahabatparts.co.id/)
@@ -40,8 +40,13 @@ The portfolio features **15 online web projects**, including:
 - [Tiga Sahabat Abadi](https://tigasahabatabadi.com/)
 - [Anak Emas](https://anakemas.id/)
 - [Barajaya](https://barajaya.co.id/)
-- [Ruang Dzikir](https://ruangdzikir.com/)
 - [Bais Taka](https://baistaka.com/) — Car and excavator rental in Balikpapan, with a fleet catalog and WhatsApp booking.
+
+---
+
+### Register Nomor Surat
+
+Two Google Apps Script portals for PT Mitra Kaltim Utama that register internal and external correspondence and quotations in Google Sheets.
 
 ---
 
@@ -55,11 +60,9 @@ An Islamic single-page web app featuring Al-Qur’an, daily dhikr, a tasbih coun
 
 ### Katalog UMKM
 
-Offline Android application designed to help UMKM owners create and manage product catalogs and export them into professional PDF catalogs.
+Offline Android application that helps small businesses manage products and share PDF catalogs.
 
-### Register Nomor Surat
-
-A digital document numbering and registration system built to simplify internal and external correspondence management.
+[Download Katalog UMKM on Google Play](https://play.google.com/store/apps/details?id=com.mzhstudio.katalogumkm)
 
 ---
 
