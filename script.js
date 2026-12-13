@@ -22,22 +22,6 @@ $$('#mobileMenu a').forEach((link) => {
   });
 });
 
-let lastScrollY = 0;
-const navigation = $('.nav-wrap');
-
-addEventListener(
-  'scroll',
-  () => {
-    const currentScrollY = scrollY;
-    navigation?.classList.toggle(
-      'hidden',
-      currentScrollY > lastScrollY && currentScrollY > 140
-    );
-    lastScrollY = currentScrollY;
-  },
-  { passive: true }
-);
-
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {

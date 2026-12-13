@@ -9,6 +9,7 @@
   --brand-orange:#FF5500;
   --accent-muted:#bdbdbd;
   --max:1240px;
+  --nav-height:76px;
   --radius:24px
 }
 * {
@@ -16,6 +17,7 @@
 }
 html {
   scroll-behavior:smooth;
+  scroll-padding-top:var(--nav-height);
   overflow-x:hidden
 }
 body {
@@ -152,14 +154,10 @@ button {
   inset:0 0 auto;
   z-index:2000;
   background:linear-gradient(180deg,rgba(10,10,10,.92),rgba(10,10,10,.55),transparent);
-  backdrop-filter:blur(14px);
-  transition:transform .35s ease
-}
-.nav-wrap.hidden {
-  transform:translateY(-100%)
+  backdrop-filter:blur(14px)
 }
 .nav {
-  height:76px;
+  height:var(--nav-height);
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -1212,8 +1210,8 @@ button {
   .section-pad {
     padding:86px 0
   }
-  .nav {
-    height:68px
+  :root {
+    --nav-height:68px
   }
   .nav-links,.nav-cta {
     display:none
@@ -1226,7 +1224,7 @@ button {
     position:absolute;
     left:16px;
     right:16px;
-    top:68px;
+    top:var(--nav-height);
     background:rgba(15,15,15,.98);
     border:1px solid var(--line);
     border-radius:16px;
