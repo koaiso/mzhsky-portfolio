@@ -201,7 +201,7 @@ if (portfolioRobot) {
   greet.addEventListener('click', () => {
     clearTimeout(resetReaction);
     portfolioRobot.classList.add('robot-reacting');
-    message.textContent = 'Selamat datang! Aku penjaga web ini. Silakan lihat-lihat, bro!';
+    message.textContent = 'Eh, ketahuan keliling. Halo, bro! Intip karya Hasan, yuk.';
 
     const lane = stage.getBoundingClientRect();
     const robot = portfolioRobot.getBoundingClientRect();
