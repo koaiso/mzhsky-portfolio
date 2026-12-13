@@ -120,15 +120,15 @@
   gap:10px;
   min-height:44px;
   padding:8px 13px;
-  border:1px solid #666666;
+  border:1px solid color-mix(in srgb,var(--brand-orange) 55%,transparent);
   border-radius:9px;
-  color:#f0f0f0;
+  color:var(--brand-orange);
   font-size:14px;
   font-weight:700;
   text-decoration:none;
 }
 .personal-link:hover {
-  background:#303030;
+  background:color-mix(in srgb,var(--brand-orange) 14%,transparent);
 }
 .personal-play-link {
   display:block;
