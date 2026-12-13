@@ -189,3 +189,26 @@ addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft') showCertificate(certificateIndex - 1);
   if (event.key === 'ArrowRight') showCertificate(certificateIndex + 1);
 });
+
+const portfolioRobot = $('#portfolioRobot');
+if (portfolioRobot) {
+  const greet = $('.robot-greet', portfolioRobot);
+  const pause = $('.robot-pause', portfolioRobot);
+  const message = $('.robot-message', portfolioRobot);
+  let resetReaction;
+
+  greet.addEventListener('click', () => {
+    clearTimeout(resetReaction);
+    portfolioRobot.classList.add('robot-reacting');
+    message.textContent = 'Halo, bro!';
+    resetReaction = setTimeout(() => {
+      portfolioRobot.classList.remove('robot-reacting');
+      message.textContent = '';
+    }, 1800);
+  });
+
+  pause.addEventListener('click', () => {
+    const paused = pause.getAttribute('aria-pressed') === 'true';
+    pause.setAttribute('aria-pressed', String(!paused));
+  });
+}

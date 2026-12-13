@@ -1517,3 +1517,170 @@ button {
   }
 }
 
+/* Portfolio robot */
+.robot-stage {
+  position:fixed;
+  inset:calc(var(--nav-height) + 12px) 12px max(12px,env(safe-area-inset-bottom));
+  z-index:1100;
+  pointer-events:none
+}
+.robot-floater {
+  --robot-width:94px;
+  --robot-height:104px;
+  position:absolute;
+  left:calc(100% - var(--robot-width));
+  top:max(0px,calc(100% - var(--robot-height)));
+  width:var(--robot-width);
+  height:var(--robot-height);
+  display:grid;
+  grid-template-rows:30px 1fr;
+  justify-items:center;
+  animation:robot-patrol 38s linear infinite
+}
+@keyframes robot-patrol {
+  0%,100% { left:calc(100% - var(--robot-width));top:max(0px,calc(100% - var(--robot-height))) }
+  20% { left:calc(100% - var(--robot-width));top:0 }
+  50% { left:0;top:0 }
+  70% { left:0;top:max(0px,calc(100% - var(--robot-height))) }
+}
+.robot-floater:has(:focus-visible),
+.robot-floater:has(.robot-pause[aria-pressed="true"]),
+.robot-floater.robot-reacting {
+  animation-play-state:paused
+}
+@media(hover:hover) {
+  .robot-floater:has(button:hover) { animation-play-state:paused }
+}
+.robot-greet,
+.robot-pause {
+  pointer-events:auto;
+  cursor:pointer;
+  padding:0;
+  display:grid;
+  place-items:center
+}
+.robot-greet {
+  grid-row:2;
+  align-self:start;
+  width:58px;
+  height:58px;
+  background:#111;
+  border:1px solid var(--brand-orange);
+  border-radius:18px;
+  box-shadow:0 6px 16px #0009
+}
+.robot-icon {
+  position:relative;
+  display:block;
+  width:40px;
+  height:46px
+}
+.robot-antenna,
+.robot-head,
+.robot-body,
+.robot-arm {
+  position:absolute;
+  display:block;
+  background:var(--brand-orange)
+}
+.robot-antenna {
+  top:3px;
+  left:19px;
+  width:2px;
+  height:8px
+}
+.robot-antenna::before {
+  content:"";
+  display:block;
+  width:6px;
+  height:6px;
+  margin-inline-start:-2px;
+  border-radius:50%;
+  background:var(--brand-orange)
+}
+.robot-head {
+  top:11px;
+  left:3px;
+  width:34px;
+  height:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border-radius:7px
+}
+.robot-head i {
+  width:4px;
+  height:6px;
+  border-radius:3px;
+  background:#111
+}
+.robot-body {
+  left:11px;
+  bottom:3px;
+  width:18px;
+  height:10px;
+  border-radius:4px
+}
+.robot-arm {
+  left:28px;
+  bottom:5px;
+  width:10px;
+  height:3px;
+  border-radius:3px;
+  transform-origin:2px center;
+  transform:rotate(22deg)
+}
+.robot-reacting .robot-arm {
+  animation:robot-wave .45s ease-in-out 3 alternate
+}
+.robot-reacting .robot-head i {
+  height:3px
+}
+@keyframes robot-wave {
+  from { transform:rotate(-76deg) }
+  to { transform:rotate(-26deg) }
+}
+.robot-message {
+  align-self:start;
+  padding:4px 7px;
+  border-radius:6px;
+  background:#111;
+  border:1px solid var(--brand-orange);
+  color:white;
+  font-size:12px;
+  line-height:16px;
+  white-space:nowrap
+}
+.robot-message:empty {
+  padding:0;
+  border:0
+}
+.robot-pause {
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:28px;
+  height:28px;
+  border:1px solid #686868;
+  border-radius:50%;
+  background:#111;
+  color:#fff
+}
+.robot-pause::before {
+  content:"";
+  width:7px;
+  height:9px;
+  border-inline:2px solid currentColor
+}
+.robot-pause[aria-pressed="true"]::before {
+  width:0;
+  height:0;
+  border:5px solid transparent;
+  border-right:0;
+  border-left:7px solid currentColor
+}
+@media(max-height:340px),(prefers-reduced-motion:reduce) {
+  .robot-floater { animation:none }
+  .robot-pause { display:none }
+}
