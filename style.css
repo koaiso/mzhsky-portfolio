@@ -6,6 +6,7 @@
   --muted:#aaaaaa;
   --line:rgba(255,255,255,.09);
   --accent:#ffffff;
+  --brand-orange:#FF5500;
   --accent-muted:#bdbdbd;
   --max:1240px;
   --radius:24px
@@ -96,7 +97,7 @@ button {
   letter-spacing:-.06em
 }
 .preloader-mark span,.brand span {
-  color:var(--accent)
+  color:var(--brand-orange)
 }
 .preloader-line {
   position:absolute;
@@ -302,7 +303,7 @@ button {
   transition:transform .25s,border-color .25s,background .25s
 }
 .button.primary {
-  background:var(--accent);
+  background:var(--brand-orange);
   color:#111111;
   border-color:transparent
 }
@@ -476,6 +477,14 @@ button {
   font-weight:800;
   margin-bottom:28px
 }
+.work .section-index::after,.builds .section-index::after {
+  content:"";
+  display:block;
+  width:2.5rem;
+  height:3px;
+  margin-top:.65rem;
+  background:var(--brand-orange)
+}
 .about-layout,.social-layout,.tools-layout {
   display:grid;
   grid-template-columns:1.05fr .95fr;
@@ -573,7 +582,7 @@ button {
   transition:border-color .3s,box-shadow .3s
 }
 .project-card:hover {
-  border-color:var(--project-highlight);
+  border-color:var(--brand-orange);
   box-shadow:0 28px 70px rgba(0,0,0,.35)
 }
 .project-top {
