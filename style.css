@@ -1522,26 +1522,28 @@ button {
   position:fixed;
   inset:calc(var(--nav-height) + 12px) 12px max(12px,env(safe-area-inset-bottom));
   z-index:1100;
-  pointer-events:none
+  pointer-events:none;
+  container-type:size
 }
 .robot-floater {
   --robot-width:94px;
-  --robot-height:104px;
+  --robot-height:74px;
+  --travel-x:min(0px,calc(var(--robot-width) - 100cqw));
+  --travel-y:min(0px,calc(var(--robot-height) - 100cqh));
   position:absolute;
-  left:calc(100% - var(--robot-width));
-  top:max(0px,calc(100% - var(--robot-height)));
+  right:0;
+  bottom:0;
   width:var(--robot-width);
   height:var(--robot-height);
   display:grid;
-  grid-template-rows:30px 1fr;
   justify-items:center;
   animation:robot-patrol 38s linear infinite
 }
 @keyframes robot-patrol {
-  0%,100% { left:calc(100% - var(--robot-width));top:max(0px,calc(100% - var(--robot-height))) }
-  20% { left:calc(100% - var(--robot-width));top:0 }
-  50% { left:0;top:0 }
-  70% { left:0;top:max(0px,calc(100% - var(--robot-height))) }
+  0%,100% { transform:translate(0,0) }
+  20% { transform:translate(0,var(--travel-y)) }
+  50% { transform:translate(var(--travel-x),var(--travel-y)) }
+  70% { transform:translate(var(--travel-x),0) }
 }
 .robot-floater:has(:focus-visible),
 .robot-floater:has(.robot-pause[aria-pressed="true"]),
@@ -1560,7 +1562,6 @@ button {
   place-items:center
 }
 .robot-greet {
-  grid-row:2;
   align-self:start;
   width:58px;
   height:58px;
@@ -1611,9 +1612,22 @@ button {
 }
 .robot-head i {
   width:4px;
-  height:6px;
+  height:5px;
+  margin-top:-5px;
   border-radius:3px;
   background:#111
+}
+.robot-head::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:3px;
+  width:11px;
+  height:6px;
+  border:2px solid #111;
+  border-top:0;
+  border-radius:0 0 8px 8px;
+  transform:translateX(-50%)
 }
 .robot-body {
   left:11px;
@@ -1642,19 +1656,24 @@ button {
   to { transform:rotate(-26deg) }
 }
 .robot-message {
-  align-self:start;
-  padding:4px 7px;
-  border-radius:6px;
-  background:#111;
+  position:absolute;
+  left:var(--speech-left,0px);
+  bottom:calc(100% + 6px);
+  width:min(15rem,100cqw);
+  padding:9px 11px;
   border:1px solid var(--brand-orange);
+  border-radius:10px;
+  background:#111;
   color:white;
-  font-size:12px;
-  line-height:16px;
-  white-space:nowrap
+  font-size:.875rem;
+  line-height:1.4
+}
+.robot-message.below {
+  top:calc(100% + 6px);
+  bottom:auto
 }
 .robot-message:empty {
-  padding:0;
-  border:0
+  display:none
 }
 .robot-pause {
   position:absolute;

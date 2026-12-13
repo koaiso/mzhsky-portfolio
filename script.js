@@ -195,16 +195,26 @@ if (portfolioRobot) {
   const greet = $('.robot-greet', portfolioRobot);
   const pause = $('.robot-pause', portfolioRobot);
   const message = $('.robot-message', portfolioRobot);
+  const stage = portfolioRobot.parentElement;
   let resetReaction;
 
   greet.addEventListener('click', () => {
     clearTimeout(resetReaction);
     portfolioRobot.classList.add('robot-reacting');
-    message.textContent = 'Halo, bro!';
+    message.textContent = 'Selamat datang! Aku penjaga web ini. Silakan lihat-lihat, bro!';
+
+    const lane = stage.getBoundingClientRect();
+    const robot = portfolioRobot.getBoundingClientRect();
+    const width = message.offsetWidth;
+    const centered = robot.left + (robot.width - width) / 2;
+    const left = Math.max(lane.left, Math.min(centered, lane.right - width));
+    message.style.setProperty('--speech-left', `${left - robot.left}px`);
+    message.classList.toggle('below', robot.top - lane.top < message.offsetHeight + 6);
+
     resetReaction = setTimeout(() => {
       portfolioRobot.classList.remove('robot-reacting');
       message.textContent = '';
-    }, 1800);
+    }, 4500);
   });
 
   pause.addEventListener('click', () => {
